@@ -218,7 +218,7 @@ html[lang=gu] .rel{font-size:clamp(13.5px,3.3vw,15.5px)}
 .dots button::after{content:"";position:absolute;inset:-16px}
 .dots button[aria-current=true]{background:#a8743f}
 .dots button:focus-visible{outline:2px solid #1f6f8b;outline-offset:3px}
-@media (max-width:600px){.dots{right:auto;left:50%;top:auto;bottom:6px;transform:translateX(-50%);grid-auto-flow:column;gap:14px;background:rgba(255,251,244,.85);padding:6px 10px;border-radius:20px}}
+@media (max-width:600px){.dots{right:auto;left:50%;top:auto;bottom:6px;transform:translateX(-50%);grid-auto-flow:column;gap:14px;background:rgba(255,251,244,.85);padding:6px 10px;border-radius:20px;width:max-content}}
 .diyas{display:block;width:clamp(220px,62vw,300px);height:auto;margin:0 auto 8px}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .9s ease-in-out infinite alternate}
 @keyframes flick{to{transform:scale(.88,1.12) skewX(3deg)}}
@@ -230,6 +230,60 @@ html[lang=gu] .rel{font-size:clamp(13.5px,3.3vw,15.5px)}
 @media (prefers-reduced-motion:reduce){.spr,.kids,.hang,.water path,.rip ellipse,.cfl,.corner,.top,.wing,.b1,.b2,.spk,.cpet,.gsw,.seal,.in .fn .ic{animation:none!important}.fxl,.rip{display:none}.door{transition:none}.phead,.ptail,.pcrest,.pdot{animation:none}.strand,.halo .mandala,.flame{animation:none}.reveal{opacity:1;transform:none;transition:none}.petal{display:none}.hint i{animation:none}html{scroll-behavior:auto}}
 @media (min-width:900px){.page{padding-inline:22vw}}
 @media (min-width:600px) and (max-height:900px){.page{padding-top:110px;padding-bottom:calc(clamp(150px,24vh,240px) + 30px)}.halo{width:170px}.rule{margin:10px auto}.hint{margin-top:8px}}
+
+/* LAPTOP / DESKTOP: use the full width — each page splits into columns instead of one narrow phone column */
+@media (min-width:1024px){
+  .page,.page.wide{padding:120px 200px calc(clamp(150px,24vh,240px) + 10px)}
+  #cover.page{padding-top:150px}
+  .page>div:not(.hang),.page.wide>div{max-width:1120px;display:grid;column-gap:64px;align-items:center}
+
+  /* cover: Ganesha | names */
+  #cover>div:not(.hang){grid-template-columns:1fr 1fr;max-width:1000px}
+  #cover .halo{grid-column:1;grid-row:1;width:230px}
+  #cover .mantra{grid-column:1;grid-row:2}
+  #cover .dev{grid-column:1;grid-row:3}
+  #cover>div>div.reveal:not(.halo){grid-column:2;grid-row:1/3;padding-left:64px;border-left:1px solid rgba(168,116,63,.35)}
+  #cover .hint{grid-column:2;grid-row:3;padding-left:64px}
+  #cover h1{font-size:68px}
+  html[lang=gu] #cover h1{font-size:60px}
+
+  /* invitation: groom | mandap | bride */
+  #couple>div{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:40px}
+  #couple .om,#couple .lead{grid-column:1/-1}
+  #couple .lead{margin-bottom:22px}
+  #couple>div>div.reveal{grid-row:3;padding:28px 24px;border:1px solid rgba(168,116,63,.3);border-radius:22px;background:rgba(255,251,244,.6);box-shadow:0 10px 30px -20px rgba(122,74,42,.5)}
+  #couple>div>div.reveal:nth-of-type(1){grid-column:1}
+  #couple>div>div.reveal:nth-of-type(2){grid-column:3}
+  #couple>div>div.reveal .rule{display:none}
+  #couple .couple{grid-column:2;grid-row:3;width:320px;margin:0}
+
+  /* day 1 / day 2: title + venue | functions */
+  #day1>div,#day2>div{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto auto auto auto 1fr}
+  #day1 .om,#day2 .om{grid-column:1;grid-row:2}
+  #day1 .kicker,#day2 .kicker{grid-column:1;grid-row:3}
+  #day1>div>div.reveal:not(.venue),#day2>div>div.reveal:not(.venue){grid-column:1;grid-row:4}
+  #day1 .venue,#day2 .venue{grid-column:1;grid-row:5;margin-top:18px}
+  #day1 .fns,#day2 .fns{grid-column:2;grid-row:1/-1;grid-template-columns:1fr;gap:14px;padding-left:64px;border-left:1px solid rgba(168,116,63,.35)}
+  .day{font-size:40px}
+
+  /* welcome: family | tahuko */
+  #welcome>div{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  #welcome .om,#welcome>div>div.reveal:not(.tahuko){grid-column:1/-1}
+  #welcome .fam{grid-column:1;margin:0;padding-right:64px;border-right:1px solid rgba(168,116,63,.35)}
+  #welcome .tahuko{grid-column:2;margin:40px auto 0;max-width:380px;padding:20px 22px 18px}
+  #welcome .tahuko .tk{font-size:22px}
+
+  /* blessings: message + countdown | contacts */
+  #await>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr}
+  #await .dev{grid-column:1;grid-row:2}
+  #await h2{grid-column:1;grid-row:3}
+  #await .await{grid-column:1;grid-row:4}
+  #await .count{grid-column:1;grid-row:5}
+  #await .contact{grid-column:2;grid-row:1/-1;max-width:none;width:100%;padding-left:64px;border-left:1px solid rgba(168,116,63,.35)}
+  #await .ct{padding:14px 16px}
+  #await .count div{min-width:80px;padding:12px 8px}
+  #await .count b{font-size:34px}
+}
 </style>
 </head>
 <body class="locked">
