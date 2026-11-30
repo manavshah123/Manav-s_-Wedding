@@ -16,7 +16,7 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 
 ## Architecture of index.html
 
-- **`<head>`**: Open Graph and Twitter meta tags. `og:image` is still a placeholder (`https://YOUR-SITE.vercel.app/og.jpg`) and needs the real deployed URL. Google Fonts load Cormorant Garamond, Marcellus, Tiro Devanagari Hindi and Hind Vadodara (the Gujarati font).
+- **`<head>`**: Open Graph and Twitter meta tags. `og:url` and `og:image` point at the live site, https://manav-wedding.vercel.app/ (`og.jpg` is served from the repo root). Google Fonts load Cormorant Garamond, Marcellus, Tiro Devanagari Hindi and Hind Vadodara (the Gujarati font).
 - **`<style>`**: all CSS is inline. Decorative art (garland, ground/garden strip, background pattern) is done with URL-encoded SVG `data:` URIs, so edits to those must stay URL-encoded.
 - **Language modal (`#lang`)**: shown first, on top of a `body.locked` page. Choosing a language calls `setLang`, starts the music (this click is the user gesture that browser autoplay rules require), then removes the modal.
 - **Pages**: each `<section class="page">` is one full-screen page, in order: `#cover`, `#couple`, `#day1`, `#day2`, `#welcome`, `#await`. The `names` array in the script holds the nav-dot labels in the same order. **Add, remove or reorder a section → update `names` to match.**
@@ -32,4 +32,4 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 ## Content notes
 
 - Venue map links and the contact phone numbers (`tel:` / `wa.me` links) are hard-coded in the `#day1`, `#day2` and `#await` sections.
-- Deployment target appears to be static hosting (Vercel is referenced in `og:image`; GitHub Pages also works). The remote is `git@github-personal:manavshah123/Manav-s_-Wedding.git`, which uses the `github-personal` SSH host alias for the personal GitHub account.
+- Deployed on Vercel at https://manav-wedding.vercel.app/. The remote is `git@github-personal:manavshah123/Manav-s_-Wedding.git`, which uses the `github-personal` SSH host alias for the personal GitHub account.
